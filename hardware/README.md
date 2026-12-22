@@ -31,6 +31,32 @@ Günstiges Bastel- und Lernboard mit zwei WCH CH572D. Es sitzt zwischen einem US
 
 Pinbelegung, Netznamen, Expander-Belegung und Aktiv-Pegel stehen verbindlich in [`../docs/SCHNITTSTELLEN.md`](../docs/SCHNITTSTELLEN.md). Den Schaltplan als PDF gibt es in [`schaltplan.pdf`](schaltplan.pdf).
 
+## Schaltplan
+
+Der Schaltplan ist hierarchisch und hat sieben Blätter. Ein Klick auf ein Bild öffnet die SVG-Datei in voller Auflösung.
+
+![Wurzelblatt mit den sieben Teilblättern](bilder/schaltplan/uebersicht.svg)
+
+| Blatt | Inhalt |
+| --- | --- |
+| [**power**](bilder/schaltplan/power.svg) | SS14 aus VBUS_IN und VBUS_OUT nach VSYS, TPS54202-Buck auf +3V3 mit Unterspannungsabschaltung, SY7088-Boost auf +5V_VCONN |
+| [**usb_in**](bilder/schaltplan/usb_in.svg) | USB-C-Eingang, Rd 5,1 kΩ, CC-Schutz-MOSFETs, Teiler 1:2 zum Komparator, Sendestufe 74LVC125 |
+| [**mcu_master**](bilder/schaltplan/mcu_master.svg) | CH572D mit Quarz, Abblockung, Antenne mit Anpassnetzwerk, Boot-Taste an D+, Bedientasten, I2C-Pull-ups |
+| [**usb_out**](bilder/schaltplan/usb_out.svg) | USB-C-Ausgang, Rd mit Dead-Battery-Schaltung, Rp 12 kΩ / 7,5 kΩ und VCONN je CC schaltbar, Schutz, Teiler, Sendestufe |
+| [**mcu_slave**](bilder/schaltplan/mcu_slave.svg) | CH572D mit Grundbeschaltung, eigene Boot-Taste, LS_EN, DISCH_EN, Summer-Pin |
+| [**power_path**](bilder/schaltplan/power_path.svg) | Lastschalter aus 2 × AO4435 mit Softstart, Shunt 5 mΩ, INA226 mit Alarm direkt aufs Gate, Entladung, Lötlöcher J3 |
+| [**io**](bilder/schaltplan/io.svg) | XL9535-Expander, OLED-Anschluss, Labortaster, LEDs, Summer, Testpunkte |
+
+| Leistungspfad | Ausgang mit Rp, Rd und VCONN |
+| --- | --- |
+| [![power_path](bilder/schaltplan/power_path.svg)](bilder/schaltplan/power_path.svg) | [![usb_out](bilder/schaltplan/usb_out.svg)](bilder/schaltplan/usb_out.svg) |
+
+Die Bilder sind aus KiCad exportiert:
+
+```
+kicad-cli sch export svg --exclude-drawing-sheet -o bilder/schaltplan usb-pd-lernboard.kicad_sch
+```
+
 ## Ordner
 
 | Pfad | Inhalt |
@@ -42,7 +68,7 @@ Pinbelegung, Netznamen, Expander-Belegung und Aktiv-Pegel stehen verbindlich in 
 | `3d/` | 3D-Modell des OLED-Moduls |
 | `production/` | Fertigungsdaten für JLCPCB (Gerber-ZIP, BOM, Bestückungsdatei) |
 | `bom.md` | Bauteilwahl mit LCSC-Nummern, Preisen und Begründungen |
-| `bilder/` | Renderbilder für diese Seite |
+| `bilder/` | Renderbilder der Platine, `bilder/schaltplan/` alle Blätter als SVG |
 | `umbau/umbau_anleitung.html` | Tausch-Checkliste für die fehlbestückte erste Serie (siehe unten) |
 | `gehaeuse/` | STEP-Exporte fürs Gehäuse (nicht im Repository, siehe unten) |
 | `CLAUDE.md` | Arbeitsnotizen und Entscheidungsverlauf (mit KI-Unterstützung entstanden) |
@@ -80,6 +106,6 @@ kicad-cli pcb export step --subst-models --no-dnp --no-optimize-step -o gehaeuse
 
 ## Referenzen
 
-- [CH572 Datenblatt](../docs/CH572DS1_en.pdf), [WCH CH572](https://www.wch-ic.com/products/CH572.html)
+- [WCH CH572](https://www.wch-ic.com/products/CH572.html) (Datenblatt dort; lokal unter `docs/`, nicht im Repository)
 - [nanoCH57x](https://github.com/wuxx/nanoCH57x) (Grundbeschaltung des CH572D)
 - [ch32fun](https://github.com/cnlohr/ch32fun), [wchisp](https://github.com/ch32-rs/wchisp)

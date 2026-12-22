@@ -2,6 +2,26 @@
 
 Browser-App für das Board mit zwei CH572D: Live-Werte, PD-Angebote und -Mitschnitt, Labormodus, Display-Emulator und Firmware-Update. Läuft in **Chrome oder Edge** (PC und Android), ohne Server und ohne UI-Bibliothek (Vite + TypeScript, Canvas).
 
+![Live-Ansicht mit Display-Emulator, Tasten, Verlauf und Labormodus](bilder/live.jpg)
+
+| Netzteil-Angebote und Vertrag | PD-Mitschnitt Eingang und Ausgang |
+| --- | --- |
+| ![Angebote](bilder/angebote.jpg) | ![Mitschnitt](bilder/mitschnitt.jpg) |
+
+## Reiter
+
+| Reiter | Inhalt |
+| --- | --- |
+| **Live** | Spannung, Strom, Leistung (10 Hz) mit Verlauf über 60 s, Display-Emulator (zeigt genau das OLED des Boards), Tasten V+/V−/I+/I−/LABOR, Labormodus mit Festspannungen des Netzteils und freier Spannung im PPS-Bereich |
+| **Angebote** | Source_Capabilities des Netzteils (Fest und PPS) und der aktuelle Vertrag |
+| **Mitschnitt** | alle PD-Nachrichten an Eingang und Ausgang, als Text speicherbar |
+| **Debug** | Rohdaten, CRC-Fehler, Firmware-Log, Stack und Laufzeit von Master und Slave |
+| **Firmware** | Update von Master und Slave, Erstinstallation per WebUSB, eigene HEX/BIN-Dateien |
+
+![Firmware-Reiter](bilder/firmware.jpg)
+
+Die Bilder entstanden mit dem eingebauten Simulator.
+
 ## Starten
 
 Voraussetzung: Node.js 18 oder neuer.

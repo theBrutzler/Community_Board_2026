@@ -2,7 +2,17 @@
 
 3D-druckbares Gehäuse für das USB-PD-Lernboard (70 × 50 mm, zwei WCH CH572D). Es kommt ohne Schrauben aus und wird nur gerastet. Die Labortaster an der Vorderkante lassen sich von oben und von vorne bedienen. Das Modell ist parametrisch in Python ([build123d](https://github.com/gumyr/build123d)) geschrieben und wird gegen das 3D-Modell der bestückten Platine auf Kollisionen geprüft.
 
-![Gehäuse mit Laborbuchsen](bilder/gehaeuse_buchsen.png)
+![Das komplette Gerät](bilder/geraet_komplett.png)
+
+| Explosionsansicht | Platine auf der Bodenplatte |
+| --- | --- |
+| ![Explosionsansicht](bilder/geraet_explosion.png) | ![Platine auf der Bodenplatte](bilder/geraet_offen.png) |
+
+| Gehäuse mit Laborbuchsen | Rückseite |
+| --- | --- |
+| ![Gehäuse mit Laborbuchsen](bilder/gehaeuse_buchsen.png) | ![Rückseite mit Buchsen und USB-C-Ausgang](bilder/geraet_hinten.png) |
+
+Die Ansichten mit Platine kombinieren die Druckteile aus `out/` mit dem 3D-Export der Platine aus KiCad (`kicad-cli pcb export glb`). Beide liegen im selben Koordinatensystem, die Platine sitzt also genau so, wie `src/check.py` sie prüft.
 
 | Mit Laborbuchsen | Ohne Laborbuchsen (flach) |
 | --- | --- |
