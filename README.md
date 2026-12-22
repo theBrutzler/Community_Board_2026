@@ -14,8 +14,6 @@ Das Board sitzt zwischen einem USB-C-Netzteil und einem Verbraucher. Es verhande
 
 Das Besondere: Es gibt **keinen fertigen PD-Controller-Chip**. Die komplette Kommunikation auf den CC-Leitungen – BMC-Kodierung, 4b5b, CRC, GoodCRC-Timing, Policy Engine – läuft in Software auf zwei Mikrocontrollern für je rund 20 Cent. Genau das macht das Board zum Lernobjekt: Jede Schicht des Protokolls lässt sich verstehen, verändern und mit dem Oszilloskop nachmessen.
 
-Ab Werk wohnt übrigens **Tamaguino** im Board (V+ und V− gleichzeitig drücken).
-
 ## Ansichten
 
 ### Das Gerät
@@ -213,7 +211,7 @@ Die erste Bestellung (11/2026) wurde wegen eines Feldfehlers in der BOM falsch b
 - [nanoCH57x](https://github.com/wuxx/nanoCH57x) von MuseLab – Vorlage für die Grundbeschaltung des CH572D
 - [WCH](https://www.wch-ic.com/products/CH572.html) – CH572-Datenblatt, SDK und BLE-Bibliothek
 - [wchisp](https://github.com/ch32-rs/wchisp) – Flash-Tool für den WCH-Bootloader
-- [Tamaguino](https://github.com/alojzjakob/Tamaguino) von Alojz Jakob – das Haustier im Display
+- [Tamaguino](https://github.com/alojzjakob/Tamaguino) von Alojz Jakob – Vorlage für den optionalen Spiel-Port (nicht im Build, siehe Lizenz)
 - [build123d](https://github.com/gumyr/build123d) – parametrisches CAD für das Gehäuse
 - [Fabrication Toolkit](https://github.com/bennymeg/Fabrication-Toolkit) – Fertigungsdaten für JLCPCB
 - Entwickelt mit Unterstützung von Claude (Anthropic)
@@ -222,5 +220,5 @@ Die erste Bestellung (11/2026) wurde wegen eines Feldfehlers in der BOM falsch b
 
 Noch nicht festgelegt. Zu beachten:
 
-- Der Tamaguino-Port (`firmware/master/src/tama/`) steht unter **GPL-3.0**, die WCH-BLE-Bibliothek ist geschlossen. Vor einer Weitergabe fertiger Master-Images klären oder mit `make TAMA=0` ohne Tamaguino bauen.
+- **Tamaguino ist nicht Teil des Builds.** Der Port in `firmware/master/src/tama/` steht unter GPL-3.0 und darf nicht zusammen mit der geschlossenen WCH-BLE-Bibliothek in einem weitergegebenen Image stecken. `make` baut deshalb ohne Tamaguino. Mit `make TAMA=1` lässt er sich für den Eigengebrauch einbauen, solche Images nicht weitergeben.
 - Der WCH-SDK-Auszug in `firmware/master/vendor/wch/` steht unter Apache 2.0.

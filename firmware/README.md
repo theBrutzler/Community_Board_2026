@@ -12,7 +12,7 @@ Firmware für ein günstiges Bastel- und Lernboard mit zwei WCH CH572D, das zwis
 ```
 firmware/
   pdlib/     PD-Bibliothek: 4b5b, CRC32, BMC, Bitübertragung, GoodCRC (gemeinsam für Master und Slave)
-  master/    Eingangsport: PD-Senke, USB-CDC, Bluetooth (BLE), OLED, Tasten, I2C-Master, App-Protokoll, Tamaguino
+  master/    Eingangsport: PD-Senke, USB-CDC, Bluetooth (BLE), OLED, Tasten, I2C-Master, App-Protokoll
   slave/     Ausgangsport: PD-Quelle („virtuelles Netzteil“), I2C-Slave mit Registertabelle, Lastschalter, Summer
   tools/     Flash-, Log- und Testwerkzeuge (Python)
   build/     Ausgabe (nicht im Repository): .hex/.bin und manifest.json
@@ -33,7 +33,7 @@ Beide Controller teilen sich einen I2C-Bus (OLED, INA226, XL9535). Der Master fr
 - **Bluetooth** (nur Master): Web-App per Web Bluetooth, neue Verbindung erst nach Tastendruck am Board autorisiert.
 - **USB-CDC** am Master: Log und App-Protokoll (Web Serial).
 - **Update ohne Programmiergerät:** Master per USB-Bootloader, Slave über den Master (I2C-Bootloader). Beide abbruchfest.
-- **Tamaguino** als Gimmick (V+ und V− gleichzeitig halten).
+- **Tamaguino** (optional, nicht im Standard-Build): Spiel-Port für den Eigengebrauch, siehe Lizenz.
 
 ## Bauen
 
@@ -56,7 +56,7 @@ Ausgabe in `build/`:
 | `slave_app.bin` | nur Firmware, für Updates über den Master |
 | `manifest.json` | Beschreibung der Images für die Web-App |
 
-Zusätzliche Ziele: `make -C master diag` (Hardware-Diagnoseprogramm), `make -C master dbg` und `make -C slave dbg` (PD-Fehlersuche mit Debug-Brücke, nur bei Bedarf), `make TAMA=0` (ohne Tamaguino).
+Zusätzliche Ziele: `make -C master diag` (Hardware-Diagnoseprogramm), `make -C master dbg` und `make -C slave dbg` (PD-Fehlersuche mit Debug-Brücke, nur bei Bedarf), `make TAMA=1` (mit Tamaguino, nur für den Eigengebrauch, Image nicht weitergeben).
 
 ## Eigene Bootloader
 
@@ -150,5 +150,5 @@ Hängt ein Netzteil am Eingang, ist der USB-Anschluss belegt. Das Log kommt dann
 ## Lizenz
 
 Noch nicht festgelegt. Beachten:
-- Der Tamaguino-Port (`master/src/tama/`) stammt aus einem GPL-3.0-Projekt. Zusammen mit der geschlossenen WCH-BLE-Bibliothek im selben Image ist das **vor einer Veröffentlichung zu klären** (oder Tamaguino per `make TAMA=0` weglassen).
+- **Tamaguino ist nicht Teil des Builds** (Standard `TAMA=0`). Der Port (`master/src/tama/`) stammt aus einem GPL-3.0-Projekt und darf nicht zusammen mit der geschlossenen WCH-BLE-Bibliothek in einem weitergegebenen Image stecken. `make TAMA=1` nur für den Eigengebrauch.
 - WCH-SDK-Auszug: Apache 2.0.

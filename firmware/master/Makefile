@@ -16,8 +16,10 @@ NAME    := master
 APP_SRC := src/main.c src/ble_app.c src/ble_uart.c src/i2c_bus.c src/xl9535.c src/leds.c src/stage.c src/usb_cdc.c src/frame.c src/taskreg.c src/proto.c src/keys.c src/lab.c src/slave.c src/slaveupd.c src/scan.c src/oled.c src/ina226.c src/ui.c src/pd_sink.c src/vps.c
 # PD-Bibliothek, gemeinsam mit dem Slave (../pdlib)
 PDLIB   := pd_codec.c pd_phy.c
-# Tamaguino (src/tama/): Start mit V+ und V- gleichzeitig. Ohne bauen: make TAMA=0
-TAMA ?= 1
+# Tamaguino (src/tama/, GPL-3.0) ist NICHT Teil des Builds (Entscheidung Chris 22.12.2026): GPL-Code und die
+# geschlossene WCH-BLE-Bibliothek duerfen nicht gemeinsam in einem weitergegebenen Image stecken.
+# Nur fuer den Eigengebrauch, Images nicht weitergeben: make TAMA=1 (Start dann mit V+ und V- gleichzeitig).
+TAMA ?= 0
 ifeq ($(TAMA),1)
 APP_SRC += src/tama/tamaguino.c src/tama/tama_port.c
 else
