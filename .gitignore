@@ -52,7 +52,7 @@ secrets/
 
 # ===== Fremde oder vertrauliche Dokumente =====
 # Datenblätter nicht mitverteilen, sondern verlinken
-docs/*.pdf
+docs/CH572DS1_en.pdf
 # Händlerangebote und Preislisten
 *.xlsx
 *.xls
