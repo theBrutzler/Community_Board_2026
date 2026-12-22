@@ -1,0 +1,16 @@
+# KiCad: lokale Einstellungen, Sicherungen, Sperrdateien
+*.kicad_prl
+*-backups/
+.history/
+fp-info-cache
+*.lck
+_autosave-*
+*.bak
+*.kicad_sch-bak
+*.kicad_pcb-bak
+
+# Große 3D-Exporte fürs Gehäuse, bei Bedarf neu erzeugen (siehe README)
+gehaeuse/*.step
+
+# Claude Code
+.claude/

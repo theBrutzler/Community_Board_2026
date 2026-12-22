@@ -1,0 +1,13 @@
+# Build-Zwischenstände
+master/obj/
+slave/obj/
+build/
+tools/__pycache__/
+tools/*/__pycache__/
+*.o
+*.d
+*.elf
+*.map
+*.lst
+*.pyc
+*.log

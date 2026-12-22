@@ -1,0 +1,65 @@
+{
+  // Build- und Flash-Aufgaben fuer die Firmware. Ordner in VS Code oeffnen: firmware/
+  // PATH wird hier gesetzt, damit make, GCC, wchisp und sh (Git) ohne Neustart gefunden werden.
+  "version": "2.0.0",
+  "options": {
+    "cwd": "${workspaceFolder}",
+    "env": {
+      "PATH": "${env:USERPROFILE}\\tools\\gcc\\xpack-riscv-none-elf-gcc-15.2.0-1\\bin;${env:LOCALAPPDATA}\\Microsoft\\WinGet\\Packages\\ezwinports.make_Microsoft.Winget.Source_8wekyb3d8bbwe\\bin;${env:USERPROFILE}\\.cargo\\bin;C:\\Program Files\\Git\\usr\\bin;${env:PATH}"
+    }
+  },
+  "tasks": [
+    {
+      "label": "Build alle (Master + Slave + Manifest)",
+      "type": "shell",
+      "command": "make",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "Build Master",
+      "type": "shell",
+      "command": "make master",
+      "group": "build",
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "Build Slave",
+      "type": "shell",
+      "command": "make slave",
+      "group": "build",
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "Flash Master (Eingangsbuchse, Boot-Taste halten)",
+      "type": "shell",
+      "command": "make flash-master",
+      "problemMatcher": []
+    },
+    {
+      "label": "Flash Slave (Ausgangsbuchse, Boot-Taste halten)",
+      "type": "shell",
+      "command": "make flash-slave",
+      "problemMatcher": []
+    },
+    {
+      "label": "wchisp info (angeschlossenen Chip abfragen)",
+      "type": "shell",
+      "command": "wchisp info",
+      "problemMatcher": []
+    },
+    {
+      "label": "Log Master (USB-CDC, LOG_TEXT-Rahmen)",
+      "type": "shell",
+      "command": "python tools/logview.py",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Clean",
+      "type": "shell",
+      "command": "make clean",
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PD-Lernboard</title>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<header>
+  <h1>PD-Lernboard</h1>
+  <div id="conn">
+    <span id="connState" class="pill">getrennt</span>
+    <button id="btnBle">Bluetooth</button>
+    <button id="btnSerial">USB</button>
+    <button id="btnSim">Simulator</button>
+    <button id="btnDisc" hidden>Trennen</button>
+  </div>
+</header>
+<div id="authBanner" class="banner warn" hidden>Nicht autorisiert: Bitte am Board die Taste drücken. Bedienelemente sind gesperrt.</div>
+<div id="lostBanner" class="banner warn" hidden>Verbindung verloren. Der Ausgang bleibt unverändert, so wie er zuletzt war.</div>
+<nav id="tabs">
+  <button data-tab="live" class="on">Live</button><button data-tab="caps">Angebote</button>
+  <button data-tab="log">Mitschnitt</button><button data-tab="debug">Debug</button><button data-tab="fw">Firmware</button>
+</nav>
+<main>
+  <section id="tab-live">
+    <div class="grid">
+      <div class="card readouts">
+        <div><span id="rU">–</span><small>V</small></div>
+        <div><span id="rI">–</span><small>A</small></div>
+        <div><span id="rP">–</span><small>W</small></div>
+      </div>
+      <div class="card"><h2>Display</h2><canvas id="oled" width="128" height="64"></canvas><div id="rssi" class="muted"></div></div>
+      <div class="card"><h2>Tasten</h2><div id="btns" class="btns">
+        <button data-key="0" title="Spannung plus, gehalten: Auto-Repeat">V+</button><button data-key="1" title="Spannung minus, gehalten: Auto-Repeat">V−</button>
+        <button data-key="2" title="Strom plus, gehalten: Auto-Repeat">I+</button><button data-key="3" title="Strom minus, gehalten: Auto-Repeat">I−</button>
+        <button data-key="4" title="Kurz: Ausgang ein/aus. 1 s halten: Labormodus ein/aus">LABOR</button></div>
+        <div class="muted">Wirken wie die Tasten am Board (halten = Auto-Repeat). LABOR: 1 s halten = Labormodus ein/aus, kurz = Ausgang ein/aus. Grün = am Board gedrückt, orange = Langdruck.</div></div>
+      <div class="card wide"><canvas id="chart" width="900" height="220"></canvas></div>
+      <div class="card" id="labCard">
+        <h2>Labormodus</h2>
+        <div class="row"><button id="labToggle">Labormodus aktivieren</button><button id="outToggle" disabled>Ausgang ein</button></div>
+        <label>Spannung <input id="setV" type="number" min="5" max="20" step="0.05" value="9"> V <button id="applyV">setzen</button></label>
+        <div id="fixedBtns" class="row"></div>
+        <label>Strombegrenzung <input id="setI" type="number" min="0.1" max="5" step="0.05" value="1"> A <button id="applyI">setzen</button></label>
+        <div id="rangeInfo" class="muted"></div><div id="ackMsg" class="muted"></div>
+        <div id="flags" class="muted"></div><div id="diagLive" class="muted"></div>
+      </div>
+    </div>
+  </section>
+  <section id="tab-caps" hidden><div class="card"><h2>Netzteil-Angebote</h2><ul id="capsList"><li class="muted">Keine Daten</li></ul>
+    <h2>Vertrag</h2><div id="contract" class="muted">–</div></div></section>
+  <section id="tab-log" hidden><div class="card"><div class="row"><button id="logClear">Leeren</button><button id="logSave">Als Text speichern</button></div>
+    <table><thead><tr><th>ms</th><th>Port</th><th>Richtung</th><th>Nachricht</th><th>Objekte</th></tr></thead><tbody id="logBody"></tbody></table>
+    <pre id="logText" class="muted"></pre></div></section>
+  <section id="tab-debug" hidden><div class="card"><pre id="diag" class="muted">Empfang: noch keine Verbindung</pre>
+    <div class="row"><label><input type="checkbox" id="logRaw" checked> Rohdaten mitschreiben</label><button id="diagCopy">Alles kopieren</button><button id="diagClear">Leeren</button></div>
+    <textarea id="diagLog" readonly rows="20" spellcheck="false"></textarea><pre id="debugOut">Keine Daten</pre><button id="debugReq">Jetzt abfragen</button></div></section>
+  <section id="tab-fw" hidden><div class="card" id="fwCard"></div></section>
+</main>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

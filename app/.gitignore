@@ -1,0 +1,4 @@
+node_modules
+dist
+# wird von scripts/copy-firmware.mjs aus ../firmware/build erzeugt (make im Ordner firmware)
+public/firmware

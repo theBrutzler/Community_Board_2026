@@ -1,0 +1,69 @@
+# ===== KiCad 10 =====
+*.kicad_prl
+*-backups/
+_autosave-*
+*.bak
+*.bck
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*-bak
+~*.lck
+*.lck
+fp-info-cache
+\#auto_saved_files\#
+# Fertigungsdaten werden aus dem Projekt erzeugt
+hardware/production/
+hardware/gerber/
+hardware/jlcpcb/
+*.zip
+
+# ===== Firmware (ch32fun / RISC-V-GCC) =====
+firmware/build/
+*.o
+*.d
+*.elf
+*.map
+*.lst
+*.hex
+*.bin
+!app/public/firmware/*.bin
+
+# ===== Web-App (Node / Vite) =====
+node_modules/
+dist/
+.vite/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ===== Claude Code: lokale Einstellungen =====
+.claude/settings.local.json
+CLAUDE.local.md
+
+# ===== Zugangsdaten und Umgebungen =====
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+
+# ===== Fremde oder vertrauliche Dokumente =====
+# Datenblätter nicht mitverteilen, sondern verlinken
+docs/*.pdf
+# Händlerangebote und Preislisten
+*.xlsx
+*.xls
+
+# ===== Editor und Betriebssystem =====
+.vscode/*
+!.vscode/tasks.json
+!.vscode/extensions.json
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.swp
+*.tmp

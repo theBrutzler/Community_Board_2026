@@ -1,0 +1,118 @@
+(footprint "ki_claude"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "1fa61a02-e0f3-45e8-8fd6-6e29fa33a357")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "ki_claude"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "671c5902-a694-4abb-9618-bdf6754cae7e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "240c7336-0f98-492f-95d5-557279c6ddbd")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "KI-Logo: Layout mit Claude"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "09cdc3f1-deb0-4363-8aa6-2c3cd234e000")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd board_only exclude_from_pos_files exclude_from_bom)
+	(fp_poly
+		(pts (xy -5.6 -1.95) (xy -5.138 -0.312) (xy -3.5 0.15) (xy -5.138 0.612) (xy -5.6 2.25) (xy -6.062 0.612) (xy -7.7 0.15) (xy -6.062 -0.312))
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "cc7aae82-315c-4ac9-875d-53b0ac0c706d")
+	)
+	(fp_poly
+		(pts (xy -3.75 -2.2) (xy -3.607 -1.693) (xy -3.1 -1.55) (xy -3.607 -1.407) (xy -3.75 -0.9) (xy -3.893 -1.407) (xy -4.4 -1.55) (xy -3.893 -1.693))
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "13201b09-feda-4f51-b4a8-cd3ddd61c05c")
+	)
+	(fp_text user "Claude"
+		(at -3.0 -0.35 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "ab6b9990-b2b6-4a00-b0b5-f39a1beb885d")
+		(effects
+			(font
+				(size 1.6 1.6)
+				(thickness 0.25)
+				(bold yes)
+			)
+			(justify left)
+		)
+	)
+	(fp_text user "KI im Layout dabei"
+		(at -3.0 1.55 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "56862949-638c-4d16-9300-36549ffea91b")
+		(effects
+			(font
+				(size 0.75 0.75)
+				(thickness 0.13)
+				(bold yes)
+			)
+			(justify left)
+		)
+	)
+	(fp_rect
+		(start -8 -2.3)
+		(end 8 2.3)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "0af64070-5cfa-4b06-bd77-65b194578b73")
+	)
+)
